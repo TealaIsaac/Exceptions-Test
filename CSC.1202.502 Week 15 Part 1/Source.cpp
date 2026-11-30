@@ -10,7 +10,41 @@ using namespace std;
 char character(char, int);
 
 int main() {
+	// Driver to test the functionality of character().
+	try {
+		cout << character('a', 1) << "\n";
+	}
+	catch (string errorMessage) {
+		cout << errorMessage;
+	}
 
+	try {
+		cout << character('a', -1) << "\n";
+	}
+	catch (string errorMessage) {
+		cout << errorMessage;
+	}
+
+	try {
+		cout << character('Z', -1) << "\n";
+	}
+	catch (string errorMessage) {
+		cout << errorMessage;
+	}
+
+	try {
+		cout << character('?', 5) << "\n";
+	}
+	catch (string errorMessage) {
+		cout << errorMessage;
+	}
+
+	try {
+		cout << character('A', 32) << "\n";
+	}
+	catch (string errorMessage) {
+		cout << errorMessage;
+	}
 
 	return 0;
 }
@@ -20,16 +54,9 @@ char character(char start, int offset) {
 	string invalidRangeException = "ERROR: Target character is not a letter.\n";
 	
 	if (isalpha(start)) {
-		//if (isupper(start)) { // Not sure if this is necessary.
-			if (start < 'A' || start > 'Z') {
-				throw invalidCharacterException; // Throw an exception if the starting char is not A-Z.
-			}
-		//}
-		//else {
-			if (start < 'a' || start > 'z') {
-				throw invalidCharacterException; // Throw an exception if the starting char is not a-z.
-			}
-		//}
+		if (!isupper(start) && !islower(start)) {
+			throw invalidCharacterException; // Throw an exception if the starting char is not A-Z or a-z.
+		}
 	}
 	else {
 		throw invalidCharacterException; // Throw an exception if the starting char is not a letter.
